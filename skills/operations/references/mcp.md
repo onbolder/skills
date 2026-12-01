@@ -8,7 +8,7 @@ The tool list depends on the agent's permissions (read and write scopes granted 
 |---|---|---|
 | `products.list` | products.read | List products; optional `q` (text), `status`, paging |
 | `products.show` | products.read | One product with variants, by id or slug |
-| `products.update` | products.write | Propose changes: name, description, short_description, status, variant `regular_price` / `sale_price` (cents) |
+| `products.update` | products.write | Propose changes: name, description, short_description, status, variant `regular_price` / `sale_price` (integer, same unit as `price` in results) |
 | `stock.set` | products.write | Propose the new online stock of a variant (`variant_id`, `online_stock`) |
 | `collections.add_product` | products.write | Propose adding a product to an existing collection (keeps its others) |
 | `orders.list` | orders.read | Orders by `status` / `fulfillment_status`, no customer data |

@@ -26,7 +26,7 @@ Setup: `npm install -g bolder-cli`, `bolder login`, `bolder shops use`, `bolder 
 
 The CLI has no product or order write commands. Use `bolder run script.mjs` (`export default async function (bolder) {}`) with `bolder-api-client`. These calls were run against a real shop:
 
-    // create: shop_id and name; a variant needs option1 (its name); prices are cents
+    // create: shop_id and name; a variant needs option1 (its name); prices are integers in the unit the API returns (CLP: whole pesos)
     const p = await bolder.products.create({ shop_id, name: 'Tee', status: 'visible', regular_price: 1000,
       tracks_stock: true, variants: [{ sku: 'TEE-1', option1: 'M', online_stock: 5 }] })
     await bolder.products.update(p.id, { name: 'Tee v2', regular_price: 1500 })        // PATCH
