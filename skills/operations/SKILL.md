@@ -1,9 +1,9 @@
 ---
-name: store-management
-description: Run a Bolder store with an AI agent. Use when the user wants to look up or update products, variants, stock and prices, collections, orders or shop pages and posts on Bolder (onbolder.com), through the Bolder MCP server, the `bolder` CLI or the API.
+name: operations
+description: Look up and update products, variants, stock, prices, collections, orders and shop pages or posts on Bolder (onbolder.com), whatever the storefront. Use when the user wants to run a Bolder shop with an agent, through the Bolder MCP server, the `bolder` CLI or the API.
 ---
 
-# Bolder store management
+# Bolder operations
 
 ## Choose how to connect
 

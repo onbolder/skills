@@ -5,12 +5,12 @@ Agent skills for working with [Bolder](https://onbolder.com). Docs: https://deve
 | Skill | For |
 |---|---|
 | `developer` | Building themes, headless storefronts and integrations with the Bolder CLI, API and SDKs |
-| `store-management` | Running a store with an agent: catalog, stock, orders |
+| `operations` | Running a shop with an agent: catalog, stock, orders |
 
 ## Install
 
     npx skills add onbolder/skills --skill developer
-    npx skills add onbolder/skills --skill store-management
+    npx skills add onbolder/skills --skill operations
 
 Each skill is a folder in `skills/` with a `SKILL.md` and optional `references/`.
 
