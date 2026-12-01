@@ -14,7 +14,7 @@ Setup: `npm install -g bolder-cli`, `bolder login`, `bolder shops use`, `bolder 
 
 ## Content
 
-`pages`, `forms` and `posts` each support `list`, `get <id-or-slug>`, `create`, `update <id-or-slug>`, `delete <id-or-slug>` (`posts blogs` lists blogs for `--blog-id`). Body from `--body` or `--body-file` (`.md` implies markdown; formats html|markdown|blocks), `--show` / `--hide` for visibility. Needs the `hub` scope.
+`pages`, `forms` and `posts` each support `list`, `get <id-or-slug>`, `create`, `update <id-or-slug>`, `delete <id-or-slug>` (`posts blogs` lists blogs for `--blog-id`). Body from `--body` or `--body-file` (`.md` implies markdown; formats html|markdown|blocks), `--show` / `--hide` for visibility. Scopes: `posts` need `shops.read|write`; `pages` and `forms` need `store.read|write`. Webhook subscriptions are `hub`.
 
 ## Webhooks
 
@@ -24,14 +24,28 @@ Setup: `npm install -g bolder-cli`, `bolder login`, `bolder shops use`, `bolder 
 
 ## Writes to products and orders
 
-The CLI has no product or order write commands. Use `bolder run script.mjs` (`export default async function (bolder) {}`) with `bolder-api-client`:
+The CLI has no product or order write commands. Use `bolder run script.mjs` (`export default async function (bolder) {}`) with `bolder-api-client`. These calls were run against a real shop:
 
-    await bolder.products.update(id, body)              // PATCH /products/:id
-    await bolder.products.batchUpdate(items)            // POST /products/updaters
-    await bolder.client.put('/orders/ID', body)
+    // create: shop_id and name; a variant needs option1 (its name); prices are cents
+    const p = await bolder.products.create({ shop_id, name: 'Tee', status: 'visible', regular_price: 1000,
+      tracks_stock: true, variants: [{ sku: 'TEE-1', option1: 'M', online_stock: 5 }] })
+    await bolder.products.update(p.id, { name: 'Tee v2', regular_price: 1500 })        // PATCH
+    await bolder.client.put(`/products/${p.id}`, { variants: [{ id: vid, online_stock: 12 }] })  // stock
+    await bolder.client.post('/variants/updaters', { batch: [{ id: String(vid), regular_price: 2500, online_stock: 9 }] })
+    await bolder.products.batchUpdate({ ids: [p.id], additions: { tags: ['sale'] } }) // tags only
+    await bolder.products.delete(p.id)
 
-Field names and enums are in the API reference: https://developers.onbolder.com/api (each page has a `.md` version). Product PUT is an upsert, so check the id exists first.
+    // orders: line_items use variant_id; the product must be `visible` and in stock
+    const o = await bolder.client.post('/orders', { shop_id, external_id: 'my-ref-1',
+      contact: { name: 'Jane', email: 'jane@example.com' }, line_items: [{ variant_id: vid, units: 2 }] })
+    await bolder.client.put(`/orders/${o.id}`, { tags: ['vip'] })                       // replaces tags
+    await bolder.client.post('/orders/updaters', { ids: [o.id], additions: { tags: ['batch'] } })
+    await bolder.client.put(`/orders/${o.id}`, { status: 'cancelled', _policies: { allow_status: true } })
+
+Notes: `online_stock` is the stock to set (a total). `available_units` in `/variants/updaters` is a different field and does not change it. Orders cannot be deleted: cancel them. Use `external_id` so a retried create does not duplicate. Full field lists: https://developers.onbolder.com/api (each page has a `.md` version).
+
+Product PUT is an upsert, so check the id exists first.
 
 ## Tokens and scopes
 
-Scopes are `<namespace>.read|write` for products, orders, customers, shops, hub, store, sellers. A public-scope token is read-only and needs `shop_subdomains` on catalog requests.
+Scopes are `<namespace>.read|write`: products (and variants), orders, customers, shops (settings, posts, blogs), store (themes, pages, forms), hub (webhooks). `bolder whoami` lists the token's granted scopes; a 403/422 from a missing one names it. A public-scope token is read-only and needs `shop_subdomains` on catalog requests.
