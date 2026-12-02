@@ -17,4 +17,4 @@ The tool list depends on the agent's permissions (read and write scopes granted 
 | `orders.add_note` | orders.write | Propose an internal staff note on an order |
 | `shops.list` | shops.read | The seller's shops |
 
-Write tools return a proposal; a person approves or rejects it in Bolder. If a tool is not in the list, the agent lacks that permission: ask the user to grant it in Bolder instead of working around it.
+Write tools return a proposal; a person approves or rejects it in Bolder, or with `bolder proposals` (see [cli.md](cli.md)). If a tool is not in the list, the agent lacks that permission: ask the user to grant it in Bolder instead of working around it.

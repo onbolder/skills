@@ -22,6 +22,17 @@ Setup: `npm install -g bolder-cli`, `bolder login`, `bolder shops use`, `bolder 
     bolder webhooks create order.created https://example.com/hook
     bolder webhooks delete <id>
 
+## Proposals (CLI 0.0.6)
+
+Writes an agent proposed over MCP wait for a person. With a user token that has `shops.write` (not an agent token):
+
+    bolder proposals list [-s pending|approved|rejected|stale|expired|all] [--seller <id>]
+    bolder proposals show <id>          # field by field, old -> new
+    bolder proposals approve <id>       # also needs the change's own scope (products.write / orders.write)
+    bolder proposals reject <id> -r "why"
+
+Approve only when the person asked for it. A 409 on approve means the proposal is no longer pending or the record changed.
+
 ## Writes to products and orders
 
 The CLI has no product or order write commands. Use `bolder run script.mjs` (`export default async function (bolder) {}`) with `bolder-api-client`. These calls were run against a real shop:
