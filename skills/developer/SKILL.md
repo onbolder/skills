@@ -18,7 +18,7 @@ Bolder (formerly Bootic) is commerce infrastructure: a REST/HAL API (`/v2`), a C
 ## Setup
 
     npm install -g bolder-cli      # the `bolder` command
-    bolder login                   # browser login (PKCE); `bolder login --token` pastes a PAT
+    bolder login                   # browser login (PKCE), run by the user
     bolder shops use               # pick the default shop
     bolder check                   # confirm the API connection
 
@@ -31,5 +31,6 @@ Bolder (formerly Bootic) is commerce infrastructure: a REST/HAL API (`/v2`), a C
 
 - Run `bolder <command> --help` for exact flags; do not guess them.
 - Work on the preview site (`bolder dev`), never push to the live site (`push -p`, `publish`) unless the user asked.
+- Before anything that changes live data (publishing, shop settings, webhook subscriptions, batch price, stock, tag or order updates), show the user exactly what will change and wait for their approval.
 - Examples must use real APIs. `bolder-api-client` has no `orders.create`: use `bolder.client.post('/orders', body)`.
 - Check what exists in the user's project before scaffolding: `.bolder.json` means the directory is already bound to a shop and theme.

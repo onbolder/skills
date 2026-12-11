@@ -13,7 +13,7 @@ Source: https://developers.onbolder.com/frontend/themes/structure.md and https:/
 
 - Liquid goes in the named folders as `.liquid`; browser files go in `public/`. Link them with `{{ 'css/style.css' | public_url | stylesheet_tag }}`.
 - File names in `layouts/`, `templates/`, `locales/`, `data/` have no dots and no subfolders.
-- `default.liquid` must print `{{ content_for_layout }}`, have `{% bolder_header 'v2' %}` in `<head>` and `{% bolder_footer 'v2' %}` before `</body>`.
+- `default.liquid` must call `{% render_content %}`, have `{% bolder_header 'v2' %}` in `<head>` and `{% bolder_footer 'v2' %}` before `</body>`.
 - A page without a template answers 404. A v2 theme is standalone: nothing is inherited.
 - CSS/JS over 64 KB and `*.min.*` are uploads. No SCSS or LESS.
 - Template reference (drops, tags, filters): https://developers.onbolder.com/frontend/themes/drops.md, `/tags.md`, `/filters.md`.
